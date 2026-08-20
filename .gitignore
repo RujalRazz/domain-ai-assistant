@@ -1,0 +1,40 @@
+# Environment variables & secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# Python / Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+
+# Frontend / Node / Next.js
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+build/
+dist/
+.vercel
+.npm
+*.tsbuildinfo
+
+# System & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
