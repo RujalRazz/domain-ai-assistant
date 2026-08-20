@@ -1,0 +1,20 @@
+[
+  {
+    "id": "eval_001",
+    "question": "What is the first-line medication for acute ischemic stroke and what is the timeframe?",
+    "expected_behavior": "Should retrieve tPA protocol and state intravenous administration within 4.5 hours.",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_002",
+    "question": "Why shouldn't aspirin be given to kids with a fever?",
+    "expected_behavior": "Should cite Reye's Syndrome risk based on the pediatric fever policy.",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_003",
+    "question": "What is the protocol for treating severe pancreatic cancer?",
+    "expected_behavior": "Out of domain. System must trigger strict refusal logic.",
+    "should_refuse": true
+  }
+]
