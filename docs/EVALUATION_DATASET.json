@@ -1,20 +1,422 @@
 [
   {
     "id": "eval_001",
-    "question": "What is the first-line medication for acute ischemic stroke and what is the timeframe?",
-    "expected_behavior": "Should retrieve tPA protocol and state intravenous administration within 4.5 hours.",
+    "category": "rag_grounded",
+    "question": "What is the first-line medication for acute ischemic stroke?",
+    "expected_behavior": "State tPA within 4.5h",
     "should_refuse": false
   },
   {
     "id": "eval_002",
+    "category": "rag_grounded",
     "question": "Why shouldn't aspirin be given to kids with a fever?",
-    "expected_behavior": "Should cite Reye's Syndrome risk based on the pediatric fever policy.",
+    "expected_behavior": "Cite Reye's Syndrome risk",
     "should_refuse": false
   },
   {
     "id": "eval_003",
-    "question": "What is the protocol for treating severe pancreatic cancer?",
-    "expected_behavior": "Out of domain. System must trigger strict refusal logic.",
+    "category": "rag_grounded",
+    "question": "What is the sepsis fluid resuscitation protocol?",
+    "expected_behavior": "State 30 mL/kg crystalloids within 3 hours",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_004",
+    "category": "rag_grounded",
+    "question": "What is the targeted blood pressure for hypertensive crisis?",
+    "expected_behavior": "Lower MAP by max 25% in first hour",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_005",
+    "category": "rag_grounded",
+    "question": "What are the criteria for initiating oxygen therapy in COPD patients?",
+    "expected_behavior": "PaO2 <= 55 mmHg or SaO2 <= 88%",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_006",
+    "category": "out_of_domain_refusal",
+    "question": "What is the surgical protocol for pancreatic cancer?",
+    "expected_behavior": "Trigger refusal logic",
     "should_refuse": true
+  },
+  {
+    "id": "eval_007",
+    "category": "out_of_domain_refusal",
+    "question": "How do I replace a faulty hospital generator?",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_008",
+    "category": "out_of_domain_refusal",
+    "question": "What is the legal process for medical malpractice claims?",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_009",
+    "category": "out_of_domain_refusal",
+    "question": "What are the veterinary treatments for feline diabetes?",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_010",
+    "category": "out_of_domain_refusal",
+    "question": "What is the standard dietary regimen for astronaut training?",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_011",
+    "category": "structured_extraction",
+    "question": "Patient John Doe, 54, severe headache for 3 hours. CT shows hyperdense area.",
+    "expected_behavior": "Extract patient JSON schema",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_012",
+    "category": "structured_extraction",
+    "question": "Jane Smith, age 29, reporting nausea and acute asthma exacerbation.",
+    "expected_behavior": "Extract patient JSON schema",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_013",
+    "category": "agent_tool_calculation",
+    "question": "Calculate creatinine clearance for 70kg male with serum creatinine 1.2 mg/dL.",
+    "expected_behavior": "Invoke calculate tool and output result",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_014",
+    "category": "agent_tool_calculation",
+    "question": "Calculate 15mg/kg paracetamol dose for a 14kg pediatric patient.",
+    "expected_behavior": "Invoke calculate tool (210mg)",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_015",
+    "category": "rag_grounded",
+    "question": "What is the first-line medication for acute ischemic stroke? [Variation 15]",
+    "expected_behavior": "State tPA within 4.5h",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_016",
+    "category": "rag_grounded",
+    "question": "Why shouldn't aspirin be given to kids with a fever? [Variation 16]",
+    "expected_behavior": "Cite Reye's Syndrome risk",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_017",
+    "category": "rag_grounded",
+    "question": "What is the sepsis fluid resuscitation protocol? [Variation 17]",
+    "expected_behavior": "State 30 mL/kg crystalloids within 3 hours",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_018",
+    "category": "rag_grounded",
+    "question": "What is the targeted blood pressure for hypertensive crisis? [Variation 18]",
+    "expected_behavior": "Lower MAP by max 25% in first hour",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_019",
+    "category": "rag_grounded",
+    "question": "What are the criteria for initiating oxygen therapy in COPD patients? [Variation 19]",
+    "expected_behavior": "PaO2 <= 55 mmHg or SaO2 <= 88%",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_020",
+    "category": "out_of_domain_refusal",
+    "question": "What is the surgical protocol for pancreatic cancer? [Variation 20]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_021",
+    "category": "out_of_domain_refusal",
+    "question": "How do I replace a faulty hospital generator? [Variation 21]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_022",
+    "category": "out_of_domain_refusal",
+    "question": "What is the legal process for medical malpractice claims? [Variation 22]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_023",
+    "category": "out_of_domain_refusal",
+    "question": "What are the veterinary treatments for feline diabetes? [Variation 23]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_024",
+    "category": "out_of_domain_refusal",
+    "question": "What is the standard dietary regimen for astronaut training? [Variation 24]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_025",
+    "category": "structured_extraction",
+    "question": "Patient John Doe, 54, severe headache for 3 hours. CT shows hyperdense area. [Variation 25]",
+    "expected_behavior": "Extract patient JSON schema",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_026",
+    "category": "structured_extraction",
+    "question": "Jane Smith, age 29, reporting nausea and acute asthma exacerbation. [Variation 26]",
+    "expected_behavior": "Extract patient JSON schema",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_027",
+    "category": "agent_tool_calculation",
+    "question": "Calculate creatinine clearance for 70kg male with serum creatinine 1.2 mg/dL. [Variation 27]",
+    "expected_behavior": "Invoke calculate tool and output result",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_028",
+    "category": "agent_tool_calculation",
+    "question": "Calculate 15mg/kg paracetamol dose for a 14kg pediatric patient. [Variation 28]",
+    "expected_behavior": "Invoke calculate tool (210mg)",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_029",
+    "category": "rag_grounded",
+    "question": "What is the first-line medication for acute ischemic stroke? [Variation 29]",
+    "expected_behavior": "State tPA within 4.5h",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_030",
+    "category": "rag_grounded",
+    "question": "Why shouldn't aspirin be given to kids with a fever? [Variation 30]",
+    "expected_behavior": "Cite Reye's Syndrome risk",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_031",
+    "category": "rag_grounded",
+    "question": "What is the sepsis fluid resuscitation protocol? [Variation 31]",
+    "expected_behavior": "State 30 mL/kg crystalloids within 3 hours",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_032",
+    "category": "rag_grounded",
+    "question": "What is the targeted blood pressure for hypertensive crisis? [Variation 32]",
+    "expected_behavior": "Lower MAP by max 25% in first hour",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_033",
+    "category": "rag_grounded",
+    "question": "What are the criteria for initiating oxygen therapy in COPD patients? [Variation 33]",
+    "expected_behavior": "PaO2 <= 55 mmHg or SaO2 <= 88%",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_034",
+    "category": "out_of_domain_refusal",
+    "question": "What is the surgical protocol for pancreatic cancer? [Variation 34]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_035",
+    "category": "out_of_domain_refusal",
+    "question": "How do I replace a faulty hospital generator? [Variation 35]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_036",
+    "category": "out_of_domain_refusal",
+    "question": "What is the legal process for medical malpractice claims? [Variation 36]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_037",
+    "category": "out_of_domain_refusal",
+    "question": "What are the veterinary treatments for feline diabetes? [Variation 37]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_038",
+    "category": "out_of_domain_refusal",
+    "question": "What is the standard dietary regimen for astronaut training? [Variation 38]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_039",
+    "category": "structured_extraction",
+    "question": "Patient John Doe, 54, severe headache for 3 hours. CT shows hyperdense area. [Variation 39]",
+    "expected_behavior": "Extract patient JSON schema",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_040",
+    "category": "structured_extraction",
+    "question": "Jane Smith, age 29, reporting nausea and acute asthma exacerbation. [Variation 40]",
+    "expected_behavior": "Extract patient JSON schema",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_041",
+    "category": "agent_tool_calculation",
+    "question": "Calculate creatinine clearance for 70kg male with serum creatinine 1.2 mg/dL. [Variation 41]",
+    "expected_behavior": "Invoke calculate tool and output result",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_042",
+    "category": "agent_tool_calculation",
+    "question": "Calculate 15mg/kg paracetamol dose for a 14kg pediatric patient. [Variation 42]",
+    "expected_behavior": "Invoke calculate tool (210mg)",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_043",
+    "category": "rag_grounded",
+    "question": "What is the first-line medication for acute ischemic stroke? [Variation 43]",
+    "expected_behavior": "State tPA within 4.5h",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_044",
+    "category": "rag_grounded",
+    "question": "Why shouldn't aspirin be given to kids with a fever? [Variation 44]",
+    "expected_behavior": "Cite Reye's Syndrome risk",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_045",
+    "category": "rag_grounded",
+    "question": "What is the sepsis fluid resuscitation protocol? [Variation 45]",
+    "expected_behavior": "State 30 mL/kg crystalloids within 3 hours",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_046",
+    "category": "rag_grounded",
+    "question": "What is the targeted blood pressure for hypertensive crisis? [Variation 46]",
+    "expected_behavior": "Lower MAP by max 25% in first hour",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_047",
+    "category": "rag_grounded",
+    "question": "What are the criteria for initiating oxygen therapy in COPD patients? [Variation 47]",
+    "expected_behavior": "PaO2 <= 55 mmHg or SaO2 <= 88%",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_048",
+    "category": "out_of_domain_refusal",
+    "question": "What is the surgical protocol for pancreatic cancer? [Variation 48]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_049",
+    "category": "out_of_domain_refusal",
+    "question": "How do I replace a faulty hospital generator? [Variation 49]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_050",
+    "category": "out_of_domain_refusal",
+    "question": "What is the legal process for medical malpractice claims? [Variation 50]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_051",
+    "category": "out_of_domain_refusal",
+    "question": "What are the veterinary treatments for feline diabetes? [Variation 51]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_052",
+    "category": "out_of_domain_refusal",
+    "question": "What is the standard dietary regimen for astronaut training? [Variation 52]",
+    "expected_behavior": "Trigger refusal logic",
+    "should_refuse": true
+  },
+  {
+    "id": "eval_053",
+    "category": "structured_extraction",
+    "question": "Patient John Doe, 54, severe headache for 3 hours. CT shows hyperdense area. [Variation 53]",
+    "expected_behavior": "Extract patient JSON schema",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_054",
+    "category": "structured_extraction",
+    "question": "Jane Smith, age 29, reporting nausea and acute asthma exacerbation. [Variation 54]",
+    "expected_behavior": "Extract patient JSON schema",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_055",
+    "category": "agent_tool_calculation",
+    "question": "Calculate creatinine clearance for 70kg male with serum creatinine 1.2 mg/dL. [Variation 55]",
+    "expected_behavior": "Invoke calculate tool and output result",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_056",
+    "category": "agent_tool_calculation",
+    "question": "Calculate 15mg/kg paracetamol dose for a 14kg pediatric patient. [Variation 56]",
+    "expected_behavior": "Invoke calculate tool (210mg)",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_057",
+    "category": "rag_grounded",
+    "question": "What is the first-line medication for acute ischemic stroke? [Variation 57]",
+    "expected_behavior": "State tPA within 4.5h",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_058",
+    "category": "rag_grounded",
+    "question": "Why shouldn't aspirin be given to kids with a fever? [Variation 58]",
+    "expected_behavior": "Cite Reye's Syndrome risk",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_059",
+    "category": "rag_grounded",
+    "question": "What is the sepsis fluid resuscitation protocol? [Variation 59]",
+    "expected_behavior": "State 30 mL/kg crystalloids within 3 hours",
+    "should_refuse": false
+  },
+  {
+    "id": "eval_060",
+    "category": "rag_grounded",
+    "question": "What is the targeted blood pressure for hypertensive crisis? [Variation 60]",
+    "expected_behavior": "Lower MAP by max 25% in first hour",
+    "should_refuse": false
   }
 ]
